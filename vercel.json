@@ -13,12 +13,12 @@
     },
     {
       "source": "/mastermind",
-      "destination": "/investor-programme",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/mastermind.html",
-      "destination": "/investor-programme",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -28,6 +28,11 @@
     },
     {
       "source": "/boardroom.html",
+      "destination": "/investor-programme",
+      "statusCode": 301
+    },
+    {
+      "source": "/boardroom/",
       "destination": "/investor-programme",
       "statusCode": 301
     },
