@@ -3,7 +3,7 @@
   "crons": [
     {
       "path": "/api/charge-boardroom-balances",
-      "schedule": "0 * * * *"
+      "schedule": "0 7 * * *"
     }
   ],
   "redirects": [
