@@ -2,23 +2,73 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/investment-programme",
+      "destination": "/investor-programme",
+      "statusCode": 301
+    },
+    {
+      "source": "/investment-programme.html",
+      "destination": "/investor-programme",
+      "statusCode": 301
+    },
+    {
       "source": "/mastermind",
-      "destination": "/investment-programme",
+      "destination": "/investor-programme",
       "statusCode": 301
     },
     {
       "source": "/mastermind.html",
-      "destination": "/investment-programme",
+      "destination": "/investor-programme",
+      "statusCode": 301
+    },
+    {
+      "source": "/boardroom",
+      "destination": "/investor-programme",
+      "statusCode": 301
+    },
+    {
+      "source": "/boardroom.html",
+      "destination": "/investor-programme",
+      "statusCode": 301
+    },
+    {
+      "source": "/tasterpin",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tasterpin.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/success",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/success.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investment-programme-success",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investment-programme-success.html",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/mastermind-success",
-      "destination": "/investment-programme-success",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/mastermind-success.html",
-      "destination": "/investment-programme-success",
+      "destination": "/",
       "statusCode": 301
     }
   ]
