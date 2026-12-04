@@ -1,9 +1,12 @@
 const { stripeClient, json } = require('../lib/stripe');
 const { syncPaidContact, applyRefundTag } = require('../lib/ghl');
-
-module.exports.config = {
-  api: { bodyParser: false },
-};
+const {
+  onBoardroomPaymentSucceeded,
+  onBoardroomSetupSucceeded,
+  PRODUCT_DEPOSIT,
+  PRODUCT_BALANCE,
+  PRODUCT_SETUP,
+} = require('../lib/boardroom');
 
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
@@ -32,6 +35,24 @@ async function refundContactFromCharge(stripe, charge) {
   return { email, phone };
 }
 
+async function processWebhookEvent(stripe, event) {
+  if (event.type === 'payment_intent.succeeded') {
+    const intent = event.data.object;
+    const product = intent.metadata && intent.metadata.product;
+    if (product === PRODUCT_DEPOSIT || product === PRODUCT_BALANCE) {
+      await onBoardroomPaymentSucceeded(stripe, intent, Date.now());
+    }
+    await syncPaidContact(intent, event.livemode);
+    return;
+  }
+  if (event.type === 'setup_intent.succeeded') {
+    const setupIntent = event.data.object;
+    if (setupIntent.metadata && setupIntent.metadata.product === PRODUCT_SETUP) {
+      await onBoardroomSetupSucceeded(stripe, setupIntent, Date.now());
+    }
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -55,15 +76,14 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'Invalid signature.' });
   }
 
-  if (event.type === 'payment_intent.succeeded') {
+  if (event.type === 'payment_intent.succeeded' || event.type === 'setup_intent.succeeded') {
     const intent = event.data.object;
-    console.log('[paid]', intent.id, intent.metadata);
+    console.log('[paid]', intent.id, intent.metadata && intent.metadata.product);
     try {
-      const ghl = await syncPaidContact(intent, event.livemode);
-      if (ghl) console.log('[ghl] contact', ghl.contactId, ghl.isNew ? 'created' : 'updated');
+      await processWebhookEvent(stripe, event);
     } catch (err) {
-      console.error('[ghl]', err.message, err.payload || '');
-      return json(res, 500, { error: 'Paid, but the CRM sync failed. Stripe will retry.' });
+      console.error('[webhook]', err.message, err.payload || '');
+      return json(res, 500, { error: 'Paid, but follow-up failed. Stripe will retry.' });
     }
   }
 
@@ -92,4 +112,9 @@ module.exports = async function handler(req, res) {
   }
 
   return json(res, 200, { received: true });
+};
+
+module.exports.processWebhookEvent = processWebhookEvent;
+module.exports.config = {
+  api: { bodyParser: false },
 };

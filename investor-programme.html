@@ -234,6 +234,14 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
 .book-modal .book-secure{text-align:center;font-size:.78rem;color:var(--muted);margin-top:14px}
 .book-modal .pay-error{color:#b3261e;background:#fdecea;border:1px solid #f5c6c2;padding:11px 14px;border-radius:10px;font-size:.88rem;margin-top:14px}
 .book-modal .pay-error[hidden]{display:none!important}
+.voucher-row{display:flex;gap:8px;align-items:center}
+.voucher-row input{flex:1}
+.voucher-row .btn{width:auto;padding:12px 16px;font-size:.95rem}
+.price-summary{margin:18px 0 0;padding:14px 16px;background:var(--cream);border-radius:12px}
+.price-summary p{margin:0 0 6px;color:var(--navy);font-size:.92rem}
+.price-summary p:last-child{margin:0}
+.voucher-ok{color:var(--navy);font-size:.85rem;margin:8px 0 0}
+.voucher-ok[hidden]{display:none!important}
 @media (max-width:520px){.book-modal .field-grid{grid-template-columns:1fr}.book-modal__panel{padding:22px 18px}}
 </style>
 </head>
@@ -434,12 +442,11 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
   </div>
 </div></section>
 
-<!-- TODO(checkout): show £3,000 + VAT only. The button still opens the existing £250 deposit checkout. A balance due in 14 days, and a voucher box that can hold more than one code, are not built. Do not change Stripe products, prices, or coupons in this pass. -->
 <section class="dark" id="book"><div class="wrap price-box">
   <span class="eyebrow">Price</span>
   <div class="places">ONLY 8 PLACES AVAILABLE</div>
   <p class="price">£3,000 <small>+ VAT</small></p>
-  <p>A £250 deposit (including VAT) secures your place and counts towards the fee. The balance is due within 14 days of booking.</p>
+  <p>Pay a £250 deposit (including VAT) today. The balance of £3,350 (including VAT) is collected automatically 14 days later. If you have a voucher code, enter it in the booking form.</p>
   <p style="margin:28px 0"><a class="btn js-book" href="#book">Book one of the 8 places</a></p>
   <p style="font-size:.95rem">We keep the group small by design, so everyone gets time with us and every question gets answered.</p>
   <div class="guarantee"><strong>Our guarantee:</strong> if it isn't for you, tell us by lunchtime on the first day and we'll refund your balance in full.</div>
@@ -482,7 +489,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
     <button type="button" class="book-modal__close" data-close-book aria-label="Close">&times;</button>
     <span class="book-modal__eyebrow">2-Day Foundations Boardroom</span>
     <h2 id="bookModalTitle">Book your place</h2>
-    <p class="book-modal__sub">Pay your £250 deposit (including VAT) securely. It counts towards the £3,000 + VAT fee.</p>
+    <p class="book-modal__sub" id="bookModalSub">Pay a £250 deposit (including VAT) today. The balance of £3,350 is collected automatically 14 days later.</p>
     <form id="bookForm" novalidate>
       <div class="book-step" id="stepDetails">
         <div class="field-grid">
@@ -505,6 +512,20 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
             <input id="phone" name="phone" type="tel" autocomplete="tel" required>
             <span class="err">Please enter a contact number.</span>
           </div>
+          <div class="field full">
+            <label for="voucherCode">Voucher code</label>
+            <div class="voucher-row">
+              <input id="voucherCode" name="voucherCode" type="text" autocomplete="off" spellcheck="false">
+              <button type="button" id="applyVoucher" class="btn">Apply</button>
+            </div>
+            <span class="err" id="voucherErr">That code is not valid.</span>
+            <p class="voucher-ok" id="voucherOk" hidden></p>
+          </div>
+        </div>
+        <div class="price-summary" id="priceSummary">
+          <p>Price: <strong id="sumPrice">£3,000 + VAT</strong> (<span id="sumGross">£3,600 including VAT</span>)</p>
+          <p>Pay now: <strong id="sumDeposit">£250</strong> deposit (including VAT)</p>
+          <p>Balance due within 14 days: <strong id="sumBalance">£3,350</strong> (including VAT)</p>
         </div>
         <label class="consent">
           <input type="checkbox" id="consent">

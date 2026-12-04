@@ -6,6 +6,9 @@
   const payBtn = document.getElementById('payBtn');
   const editLink = document.getElementById('editDetails');
   const errorBox = document.getElementById('payError');
+  const voucherInput = document.getElementById('voucherCode');
+  const applyVoucherBtn = document.getElementById('applyVoucher');
+  const voucherOk = document.getElementById('voucherOk');
   if (!modal || !detailsStep || typeof Stripe === 'undefined') return;
 
   const f = {
@@ -16,8 +19,13 @@
     consent: document.getElementById('consent'),
   };
 
-  let stripe, elements, paymentElement, mounted = false, busy = false;
+  let stripe;
+  let elements;
+  let paymentElement = null;
+  let busy = false;
   let lastFocus = null;
+  let quote = null;
+  let checkout = null;
 
   function showError(msg) {
     errorBox.textContent = msg || '';
@@ -83,6 +91,68 @@
     }, stored, live);
   }
 
+  function renderQuote(data) {
+    quote = data;
+    const price = document.getElementById('sumPrice');
+    const gross = document.getElementById('sumGross');
+    const deposit = document.getElementById('sumDeposit');
+    const balance = document.getElementById('sumBalance');
+    if (price) price.textContent = data.priceLabel;
+    if (gross) gross.textContent = data.includingVat;
+    if (deposit) deposit.textContent = data.payNow;
+    if (balance) balance.textContent = data.balanceLabel;
+    const sub = document.getElementById('bookModalSub');
+    if (sub) {
+      sub.textContent = 'Pay a ' + data.payNow + ' deposit (including VAT) today. The balance of ' + data.balanceLabel + ' is collected automatically 14 days later.';
+    }
+    if (payBtn) {
+      payBtn.textContent = data.deposit > 0 ? 'Pay ' + data.payNow + ' deposit' : 'Save your card';
+    }
+  }
+
+  async function applyVoucher() {
+    showError('');
+    setInvalid(voucherInput, false);
+    voucherOk.hidden = true;
+    applyVoucherBtn.disabled = true;
+    try {
+      const res = await fetch('/api/boardroom-quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ voucherCode: voucherInput.value.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setInvalid(voucherInput, true);
+        document.getElementById('voucherErr').textContent = data.error || 'That code is not valid.';
+        return;
+      }
+      renderQuote(data);
+      if (data.promoCode) {
+        voucherOk.hidden = false;
+        voucherOk.textContent = 'Code ' + data.promoCode + ' applied.';
+      }
+    } catch (err) {
+      showError('Could not check that code. Please try again.');
+    } finally {
+      applyVoucherBtn.disabled = false;
+    }
+  }
+
+  const appearance = {
+    theme: 'flat',
+    variables: {
+      colorPrimary: '#101A5A',
+      colorText: '#07073A',
+      colorBackground: '#ffffff',
+      colorDanger: '#b3261e',
+      fontFamily: 'Avalon, Poppins, system-ui, sans-serif',
+      borderRadius: '10px',
+      fontSizeBase: '16px',
+      spacingUnit: '4px',
+    },
+  };
+
   async function ensureStripe() {
     if (stripe) return true;
     const cfg = await fetch('/api/config').then(function (r) { return r.json(); }).catch(function () { return null; });
@@ -91,30 +161,22 @@
       return false;
     }
     stripe = Stripe(cfg.publishableKey);
-    // TODO(checkout): amount stays the existing £250 deposit (25000 pence).
-    // Do not apply voucher codes or a balance charge here.
-    elements = stripe.elements({
-      mode: 'payment',
-      amount: 25000,
-      currency: 'gbp',
-      appearance: {
-        theme: 'flat',
-        variables: {
-          colorPrimary: '#101A5A',
-          colorText: '#07073A',
-          colorBackground: '#ffffff',
-          colorDanger: '#b3261e',
-          fontFamily: "Avalon, Poppins, system-ui, sans-serif",
-          borderRadius: '10px',
-          fontSizeBase: '16px',
-          spacingUnit: '4px',
-        },
-      },
-    });
+    return true;
+  }
+
+  function mountElements(mode, amount) {
+    if (paymentElement) {
+      paymentElement.unmount();
+      paymentElement = null;
+    }
+    const options = mode === 'setup'
+      ? { mode: 'setup', currency: 'gbp', appearance: appearance }
+      : { mode: 'payment', amount: amount, currency: 'gbp', appearance: appearance };
+    elements = stripe.elements(options);
     paymentElement = elements.create('payment', {
       fields: { billingDetails: { name: 'never', email: 'never', phone: 'never' } },
     });
-    return true;
+    paymentElement.mount('#payment-element');
   }
 
   function openModal() {
@@ -124,6 +186,7 @@
     showError('');
     detailsStep.hidden = false;
     paymentStep.hidden = true;
+    checkout = null;
     f.firstName.focus();
   }
 
@@ -149,34 +212,68 @@
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
+  if (applyVoucherBtn) applyVoucherBtn.addEventListener('click', applyVoucher);
+
   toPaymentBtn.addEventListener('click', async function () {
     showError('');
     if (!validateDetails()) return;
     toPaymentBtn.disabled = true;
-    const ready = await ensureStripe();
-    if (!ready) { toPaymentBtn.disabled = false; return; }
-    document.getElementById('whoName').textContent = (f.firstName.value + ' ' + f.lastName.value).trim();
-    document.getElementById('whoEmail').textContent = f.email.value.trim();
-    // Show the payment step before mounting Stripe. Elements collapses to 0
-    // height if mounted inside a hidden container.
-    detailsStep.hidden = true;
-    paymentStep.hidden = false;
-    if (!mounted) {
-      paymentElement.mount('#payment-element');
-      mounted = true;
+    try {
+      const ready = await ensureStripe();
+      if (!ready) return;
+      const body = Object.assign({
+        firstName: f.firstName.value.trim(),
+        lastName: f.lastName.value.trim(),
+        email: f.email.value.trim(),
+        phone: f.phone.value.trim(),
+        consent: !!(f.consent && f.consent.checked),
+        voucherCode: voucherInput.value.trim(),
+      }, getAttribution());
+      const res = await fetch('/api/create-boardroom-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showError(data.error || 'Could not start the payment. Please try again.');
+        return;
+      }
+      if (data.free) {
+        window.location.assign('/boardroom-success');
+        return;
+      }
+      checkout = data;
+      renderQuote({
+        priceLabel: data.priceLabel,
+        includingVat: data.includingVat,
+        payNow: data.payNow,
+        balanceLabel: data.balanceLabel,
+        deposit: data.deposit,
+        promoCode: data.promoCode,
+      });
+      document.getElementById('whoName').textContent = (body.firstName + ' ' + body.lastName).trim();
+      document.getElementById('whoEmail').textContent = body.email;
+      detailsStep.hidden = true;
+      paymentStep.hidden = false;
+      mountElements(data.mode === 'setup' ? 'setup' : 'payment', data.deposit);
+    } catch (err) {
+      showError('Could not start the payment. Please try again.');
+    } finally {
+      toPaymentBtn.disabled = false;
     }
-    toPaymentBtn.disabled = false;
   });
 
   editLink.addEventListener('click', function (e) {
     e.preventDefault();
     paymentStep.hidden = true;
     detailsStep.hidden = false;
+    checkout = null;
     showError('');
   });
 
   payBtn.addEventListener('click', async function () {
-    if (busy) return;
+    if (busy || !checkout) return;
     busy = true;
     payBtn.disabled = true;
     showError('');
@@ -186,35 +283,18 @@
         showError(submit.error.message || 'Please check your card details.');
         throw submit.error;
       }
-      const body = Object.assign({
-        firstName: f.firstName.value.trim(),
-        lastName: f.lastName.value.trim(),
+      const billing = {
+        name: (f.firstName.value.trim() + ' ' + f.lastName.value.trim()).trim(),
         email: f.email.value.trim(),
         phone: f.phone.value.trim(),
-        consent: !!(f.consent && f.consent.checked),
-      }, getAttribution());
-      const res = await fetch('/api/create-programme-intent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.clientSecret) {
-        showError(data.error || 'Could not start the payment. Please try again.');
-        throw new Error('intent');
-      }
-      const result = await stripe.confirmPayment({
-        elements,
-        clientSecret: data.clientSecret,
+      };
+      const confirm = checkout.mode === 'setup' ? stripe.confirmSetup : stripe.confirmPayment;
+      const result = await confirm({
+        elements: elements,
+        clientSecret: checkout.clientSecret,
         confirmParams: {
           return_url: location.origin + '/boardroom-success',
-          payment_method_data: {
-            billing_details: {
-              name: (body.firstName + ' ' + body.lastName).trim(),
-              email: body.email,
-              phone: body.phone,
-            },
-          },
+          payment_method_data: { billing_details: billing },
         },
         redirect: 'if_required',
       });
@@ -223,8 +303,8 @@
         throw result.error;
       }
       window.location.assign('/boardroom-success');
-    } catch (e) {
-      console.error('[boardroom pay]', e);
+    } catch (err) {
+      console.error('[boardroom pay]', err);
       busy = false;
       payBtn.disabled = false;
     }
