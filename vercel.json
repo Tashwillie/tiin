@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "crons": [
+    {
+      "path": "/api/charge-boardroom-balances",
+      "schedule": "0 * * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/investment-programme",

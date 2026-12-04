@@ -9,22 +9,23 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101A5A;--navy-deep:#0B1240;--gold:#FECF67;--ink:#07073A;--muted:#525A84;--line:#DDE0F2;--cream:#F7F5EF;--white:#fff}
+@font-face{font-family:'Avalon';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/Avalon-Regular.ttf') format('truetype')}
+:root{--navy:#101A5A;--gold:#FECF67;--ink:#101A5A;--muted:#101A5A;--line:rgba(16,26,90,.15);--cream:#F7F5EF;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+body{font-family:Avalon,'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
 .card{max-width:640px;width:100%;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:42px 36px;box-shadow:0 20px 50px rgba(16,26,90,.08)}
 .tick{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;margin-bottom:18px}
-.eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C9A23F;margin-bottom:10px}
-h1{font-size:clamp(1.7rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:14px}
+.eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+h1{font-family:Poppins,system-ui,sans-serif;font-size:clamp(1.7rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:14px}
 .lead{color:var(--muted);font-size:1.05rem;margin-bottom:28px}
 ol{padding-left:1.2em;color:var(--muted)}
 ol li{margin-bottom:12px}
 ol strong{color:var(--navy)}
 .back{display:inline-block;margin-top:28px;color:var(--navy);font-weight:700;text-decoration:none}
-.back:hover{color:#C9A23F}
+.back:hover{text-decoration:underline}
 footer{text-align:center;padding:24px;font-size:.85rem;color:var(--muted)}
 </style>
 </head>
@@ -34,13 +35,13 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:var(--muted)}
     <div class="tick" aria-hidden="true">✓</div>
     <span class="eyebrow">Deposit received</span>
     <h1>Thank you. Your place is being held.</h1>
-    <p class="lead">Your £250 deposit for the 2-Day Foundations Boardroom is confirmed. Check your inbox for the receipt and next steps. The balance is due within 14 days of booking.</p>
+    <p class="lead">Your deposit for the 2-Day Foundations Boardroom is confirmed. Any remaining balance is collected automatically 14 days later from the same card. If that payment does not go through, we email you a link to pay it.</p>
     <ol>
-      <li><strong>Check your email</strong> for your Stripe receipt and our confirmation.</li>
-      <li><strong>Pay the balance</strong> within 14 days to confirm your seat among the 8 places.</li>
-      <li><strong>We'll be in touch</strong> with venue details, timing and anything we need ahead of 6–7 February 2027.</li>
+      <li><strong>Check your email</strong> for your payment receipt and our confirmation.</li>
+      <li><strong>Keep your card available.</strong> The balance is taken automatically 14 days after this deposit.</li>
+      <li><strong>We'll be in touch</strong> with venue details, timing and anything we need ahead of 6 and 7 February 2027.</li>
     </ol>
-    <a class="back" href="/boardroom">← Back to the Boardroom page</a>
+    <a class="back" href="/investor-programme">Back to the Boardroom page</a>
   </div>
 </main>
 <footer>© 2026 Thrive Impact Investors Network. All rights reserved.</footer>
