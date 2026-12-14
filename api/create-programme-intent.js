@@ -4,7 +4,13 @@ const {
   readJsonBody,
   buyerFromBody,
   createIntent,
+  stripeClient,
 } = require('../lib/stripe');
+const { resolveBoardroomPrice } = require('../lib/boardroom-price');
+
+function pounds(pence) {
+  return (pence / 100).toFixed(2);
+}
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -23,12 +29,25 @@ module.exports = async function handler(req, res) {
   if (buyer.error) return json(res, 400, { error: buyer.error });
 
   try {
+    const price = await resolveBoardroomPrice(stripeClient(), body.promoCode);
+    if (price.error) return json(res, 400, { error: price.error });
+
     const result = await createIntent({
       amount: PROGRAMME_DEPOSIT_AMOUNT,
       currency: 'gbp',
-      description: '12 Month Children\'s Homes Investment Programme — deposit',
+      description: price.code
+        ? `2-Day Foundations Boardroom, £250 deposit (${price.code})`
+        : '2-Day Foundations Boardroom, £250 deposit',
       buyer,
       product: 'programme-deposit',
+      extraMetadata: {
+        event: 'boardroom-2027-02-06',
+        event_label: '2-Day Foundations Boardroom',
+        price_ex_vat: pounds(price.net),
+        price_inc_vat: pounds(price.gross),
+        balance_due_inc_vat: pounds(price.balance),
+        ...(price.code ? { promoCode: price.code } : {}),
+      },
     });
     if (result.error) return json(res, result.status || 503, { error: result.error });
     return json(res, 200, { clientSecret: result.clientSecret });

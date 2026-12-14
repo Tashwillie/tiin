@@ -1,9 +1,5 @@
 const { stripeClient, json } = require('../lib/stripe');
-const { syncPaidContact, applyRefundTag } = require('../lib/ghl');
-
-module.exports.config = {
-  api: { bodyParser: false },
-};
+const { syncPaidContact, applyRefund } = require('../lib/ghl');
 
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
@@ -14,22 +10,32 @@ function readRawBody(req) {
   });
 }
 
-async function refundContactFromCharge(stripe, charge) {
+function fullyRefunded(charge) {
+  if (!charge) return false;
+  if (charge.refunded === true) return true;
+  return charge.amount > 0 && charge.amount_refunded >= charge.amount;
+}
+
+async function refundContext(stripe, charge) {
   let email = (charge.billing_details && charge.billing_details.email)
     || charge.receipt_email
     || '';
   let phone = (charge.billing_details && charge.billing_details.phone) || '';
-  if ((!email || !phone) && charge.payment_intent) {
-    try {
-      const intent = await stripe.paymentIntents.retrieve(charge.payment_intent);
-      const meta = intent.metadata || {};
-      email = email || meta.email || intent.receipt_email || '';
-      phone = phone || meta.phone || '';
-    } catch (err) {
-      console.error('[webhook] refund lookup', err.message);
-    }
+  let meta = {};
+  if (charge.payment_intent) {
+    const intent = await stripe.paymentIntents.retrieve(charge.payment_intent);
+    meta = { ...(intent.metadata || {}) };
+    email = email || meta.email || intent.receipt_email || '';
+    phone = phone || meta.phone || '';
   }
-  return { email, phone };
+  if (email && !meta.email) meta.email = email;
+  if (phone && !meta.phone) meta.phone = phone;
+  return { meta };
+}
+
+function crmFailure(res, err) {
+  if (err && err.permanent) return json(res, 200, { received: true });
+  return json(res, 500, { error: 'CRM sync failed. Stripe will retry.' });
 }
 
 module.exports = async function handler(req, res) {
@@ -55,41 +61,46 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'Invalid signature.' });
   }
 
-  if (event.type === 'payment_intent.succeeded') {
-    const intent = event.data.object;
-    console.log('[paid]', intent.id, intent.metadata);
-    try {
-      const ghl = await syncPaidContact(intent, event.livemode);
-      if (ghl) console.log('[ghl] contact', ghl.contactId, ghl.isNew ? 'created' : 'updated');
-    } catch (err) {
-      console.error('[ghl]', err.message, err.payload || '');
-      return json(res, 500, { error: 'Paid, but the CRM sync failed. Stripe will retry.' });
-    }
-  }
-
-  if (event.type === 'payment_intent.payment_failed') {
-    const intent = event.data.object;
-    console.error('[failed]', intent.id, intent.last_payment_error && intent.last_payment_error.message);
-    try {
-      const ghl = await syncPaidContact(intent, event.livemode, ['Payment Failed']);
-      if (ghl) console.log('[ghl] payment failed tag applied', ghl.contactId);
-    } catch (err) {
-      console.error('[ghl] failed payment tag', err.message, err.payload || '');
-    }
-  }
-
-  if (event.type === 'charge.refunded') {
-    const charge = event.data.object;
-    const { email, phone } = await refundContactFromCharge(stripe, charge);
-    if (email || phone) {
-      try {
-        const contactId = await applyRefundTag({ email, phone }, event.livemode);
-        if (contactId) console.log('[ghl] refund tag applied', contactId);
-      } catch (err) {
-        console.error('[ghl] refund tag', err.message, err.payload || '');
+  try {
+    if (event.type === 'payment_intent.succeeded') {
+      await syncPaidContact(event.data.object, event.livemode, { stripeEventId: event.id });
+    } else if (event.type === 'charge.refunded') {
+      const charge = event.data.object;
+      if (!fullyRefunded(charge)) {
+        console.log(JSON.stringify({
+          source: 'ghl',
+          stripeEventId: event.id,
+          contactId: null,
+          tagsAdded: [],
+          tagsRemoved: [],
+          cardStage: 'skipped-partial-refund',
+        }));
+      } else {
+        const { meta } = await refundContext(stripe, charge);
+        await applyRefund({
+          meta,
+          livemode: event.livemode,
+          stripeEventId: event.id,
+          amountPence: charge.amount_refunded || charge.amount,
+        });
       }
+    } else if (event.type === 'payment_intent.payment_failed') {
+      console.log(JSON.stringify({
+        source: 'ghl',
+        stripeEventId: event.id,
+        contactId: null,
+        tagsAdded: [],
+        tagsRemoved: [],
+        cardStage: 'payment-failed-not-synced',
+      }));
     }
+  } catch (err) {
+    return crmFailure(res, err);
   }
 
   return json(res, 200, { received: true });
+};
+
+module.exports.config = {
+  api: { bodyParser: false },
 };
