@@ -18,5 +18,8 @@
     { "source": "/mastermind-success", "destination": "/", "statusCode": 301 },
     { "source": "/mastermind-success.html", "destination": "/", "statusCode": 301 },
     { "source": "/_archive/:path*", "destination": "/", "statusCode": 301 }
+  ],
+  "rewrites": [
+    { "source": "/privacy-policy", "destination": "/privacy" }
   ]
 }

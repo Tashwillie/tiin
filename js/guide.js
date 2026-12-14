@@ -83,6 +83,10 @@
     return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (el) { return el.value; });
   }
 
+  f.marketing.addEventListener('change', function () {
+    if (f.marketing.checked) document.getElementById('gConsentRow').classList.remove('g-consent-invalid');
+  });
+
   form.querySelectorAll('input[name="investorType"]').forEach(function (el) {
     el.addEventListener('change', function () {
       const isOther = checked('investorType')[0] === 'other';
@@ -121,6 +125,9 @@
     ok = mark(q2, !checked('stage').length) && ok;
     const pri = checked('priorities');
     ok = mark(q3, pri.length < 1 || pri.length > 2) && ok;
+    const consentRow = document.getElementById('gConsentRow');
+    consentRow.classList.toggle('g-consent-invalid', !f.marketing.checked);
+    ok = f.marketing.checked && ok;
     if (!ok) {
       const first = form.querySelector('.g-invalid');
       if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -165,17 +172,14 @@
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
 
       document.getElementById('gDoneEmail').textContent = body.email;
+      // The guide is delivered by email. The on-page link is only shown as a
+      // fallback when the server says the email could not be sent.
       const link = document.getElementById('gDownload');
       if (data.guideUrl) {
         link.href = data.guideUrl;
         link.hidden = false;
-        const a = document.createElement('a');
-        a.href = data.guideUrl;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+      } else {
+        link.hidden = true;
       }
       form.hidden = true;
       done.hidden = false;

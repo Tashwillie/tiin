@@ -43,13 +43,14 @@ module.exports = async function handler(req, res) {
 
   const url = guideUrl();
   // Bots fill the hidden field. Answer as normal so they learn nothing.
-  if (lead.honeypot) return json(res, 200, { ok: true, guideUrl: url });
+  if (lead.honeypot) return json(res, 200, { ok: true, emailed: true });
 
   if (!ghl.configured()) {
     ghl.alertSupport(`guide download not saved, GHL not configured: ${lead.email}`);
     return json(res, 200, { ok: true, guideUrl: url });
   }
 
+  let mail = 'not-sent';
   try {
     const contact = await ghl.upsertContact(lead);
     const tags = planGuideTags(lead);
@@ -62,7 +63,7 @@ module.exports = async function handler(req, res) {
     } catch (err) {
       console.error('[guide] note failed', err.message);
     }
-    let mail = 'held';
+    mail = 'held';
     try {
       mail = await sendGuideEmail(contact.id, lead, url);
     } catch (err) {
@@ -74,5 +75,8 @@ module.exports = async function handler(req, res) {
     ghl.alertSupport(`guide download not saved for ${lead.email}: ${err.message}`);
   }
 
+  // The guide goes out by email. Only fall back to an on-page link when the
+  // email was not sent (mail held, failed, or the contact could not be saved).
+  if (mail === 'sent') return json(res, 200, { ok: true, emailed: true });
   return json(res, 200, { ok: true, guideUrl: url });
 };

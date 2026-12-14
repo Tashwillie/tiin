@@ -309,6 +309,7 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="/investor-programme">Investor Programme</a>
         <a href="#guide" class="js-guide">Download free guide</a>
+        <a href="/privacy">Privacy policy</a>
       </nav>
     </div>
     <div class="footer-copy">
@@ -384,10 +385,11 @@
         <span class="g-err">Please choose one or two.</span>
       </fieldset>
 
-      <label class="g-consent">
-        <input type="checkbox" id="gMarketing" name="marketing">
-        <span>I'd like to receive sector updates, event and programme news, special offers and free resources from Thrive Impact Investors Network. I can unsubscribe at any time.</span>
+      <label class="g-consent" id="gConsentRow">
+        <input type="checkbox" id="gMarketing" name="marketing" required>
+        <span>Send me the free guide and TiiN's emails that follow on from it: guide download, sector updates, event and programme news, special offers and free resources. I understand the guide comes with these emails, and I can unsubscribe at any time.</span>
       </label>
+      <span class="g-err g-consent-err" id="gConsentErr">Please tick the box to get the guide.</span>
       <label class="g-consent" id="gWhatsappRow" hidden>
         <input type="checkbox" id="gWhatsapp" name="whatsapp">
         <span>I'm happy to receive these by WhatsApp or text.</span>
@@ -396,7 +398,7 @@
       <input type="text" name="company" class="g-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <button type="submit" class="btn btn-primary g-submit" id="gSubmit">Download free guide <span class="arrow">→</span></button>
-      <p class="g-note">We'll email you the guide. See our <a href="/privacy">privacy policy</a>.</p>
+      <p class="g-note">We'll email you the guide and add you to our mailing list. Unsubscribe any time. See our <a href="/privacy">privacy policy</a>.</p>
       <div class="g-error" id="gError" hidden></div>
     </form>
 
