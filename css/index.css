@@ -128,7 +128,7 @@ a { color: var(--navy); text-decoration: none; }
   padding: 8px 4px;
   transition: color 0.2s;
 }
-.nav-link:hover { color: var(--mustard-deep); }
+.nav-link:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 6px; }
 
 .nav-cta {
   font-family: var(--sans);
@@ -460,6 +460,7 @@ footer .inner {
   color: var(--mustard);
   font-weight: 500;
 }
+.footer-lockup .tagline { margin-top: 12px; }
 footer .tagline {
   font-family: var(--serif); font-style: italic;
   color: rgba(var(--cream-rgb), 0.7); font-size: 0.9rem;
