@@ -28,9 +28,10 @@
 <link rel="icon" type="image/png" href="/images/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101A5A;--navy-deep:#07073A;--gold:#FECF67;--gold-dark:#101A5A;--ink:#101A5A;--muted:#101A5A;--line:rgba(16,26,90,.15);--cream:#F7F5EF;--white:#fff}
+@font-face{font-family:'Avalon';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/Avalon-Regular.ttf') format('truetype')}
+:root{--navy:#101A5A;--navy-deep:#07073A;--gold:#FECF67;--gold-dark:#101A5A;--ink:#101A5A;--muted:#101A5A;--line:rgba(16,26,90,.15);--cream:#F7F5EF;--white:#fff;--mustard:#FECF67;--rule:rgba(16,26,90,.15);--sans:'Avalon','DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
@@ -46,20 +47,21 @@ h3{font-size:1.15rem;font-weight:700;margin-bottom:6px}
 .lead{font-size:1.12rem;color:var(--muted);max-width:900px;margin-bottom:36px}
 .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:17px 34px;border-radius:999px;text-decoration:none;font-size:1.05rem;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(254,207,103,.35)}
-/* header */
-.top{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;background:var(--cream);border-bottom:1px solid var(--line);transition:padding .3s,box-shadow .3s}
+/* header: same rules as the homepage (css/index.css). The logo link keeps
+   text-decoration:none because this page does not zero decoration on every a. */
+.top{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;background:var(--cream);border-bottom:1px solid var(--rule);transition:padding .3s,box-shadow .3s}
 .top.scrolled{padding:12px 32px;box-shadow:0 2px 20px -10px rgba(16,26,90,.18)}
 .top .inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .nav-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;color:inherit}
 .nav-logo{height:72px;width:auto;max-width:min(420px,62vw);display:block;object-fit:contain;transition:height .3s}
 .top.scrolled .nav-logo{height:60px}
-.nav-cta{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);padding:10px 18px;border:1px solid var(--navy);border-radius:999px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:all .25s}
-.nav-cta:hover{background:var(--navy);color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
-.nav-link{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);text-decoration:none;white-space:nowrap}
-.nav-link:hover{text-decoration:underline;text-underline-offset:4px}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-link{font-family:var(--sans);font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);text-decoration:none;white-space:nowrap;padding:8px 4px;transition:color .2s}
+.nav-link:hover{color:var(--navy);text-decoration:underline;text-underline-offset:6px}
+.nav-cta{font-family:var(--sans);font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);padding:10px 18px;border:1px solid var(--navy);border-radius:999px;transition:all .25s;white-space:nowrap;flex-shrink:0;text-decoration:none}
+.nav-cta:hover{background:var(--navy);color:var(--mustard)}
 body{padding-top:104px}
-@media (max-width:900px){.top{padding:12px 20px}.top.scrolled{padding:10px 20px}.nav-logo{height:56px;max-width:min(280px,58vw)}.top.scrolled .nav-logo{height:48px}.nav-cta{padding:8px 12px;font-size:.64rem;letter-spacing:.08em}body{padding-top:88px}}
+@media (max-width:900px){.top{padding:12px 20px}.top.scrolled{padding:10px 20px}.nav-logo{height:56px;max-width:min(280px,58vw)}.top.scrolled .nav-logo{height:48px}.nav-actions{gap:8px}.nav-link{font-size:.64rem;letter-spacing:.08em}.nav-cta{padding:8px 12px;font-size:.64rem;letter-spacing:.08em}body{padding-top:88px}}
 /* hero */
 .hero{background:var(--navy-deep);color:var(--cream);padding:72px 0 0;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
@@ -225,7 +227,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
  .sticky-cta .btn{display:block;padding:14px}
  body{padding-bottom:76px}
 }
-@media (max-width:600px){.top .inner{flex-direction:column;gap:10px}.nav-logo,.top.scrolled .nav-logo{height:46px;max-width:80vw}.nav-actions{width:100%;justify-content:center;gap:16px}body{padding-top:115px}}
+@media (max-width:600px){.top .inner{flex-direction:column;align-items:center;gap:10px}.nav-logo,.top.scrolled .nav-logo{height:46px;max-width:80vw}.nav-actions{width:100%;justify-content:center;gap:14px}body{padding-top:115px}}
 @media (max-width:520px){.grid4{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr}.fact{border-right:none}}
 /* Booking modal */
 .book-modal[hidden]{display:none!important}
