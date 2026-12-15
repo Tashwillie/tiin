@@ -2,6 +2,22 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
+<script>
+(function () {
+  var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+  var pin = path === '/pin';
+  document.documentElement.setAttribute('data-source', pin ? 'pin' : 'programme');
+  if (!pin) return;
+  var robots = document.createElement('meta');
+  robots.setAttribute('name', 'robots');
+  robots.setAttribute('content', 'noindex, nofollow');
+  document.head.appendChild(robots);
+  var canonical = document.createElement('link');
+  canonical.setAttribute('rel', 'canonical');
+  canonical.setAttribute('href', 'https://www.tiin.co.uk/pin');
+  document.head.appendChild(canonical);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2-Day Foundations Boardroom | Thrive Impact Investors Network</title>
 <meta name="description" content="Two intensive days in person in Brighton with Louis Stedman-Bryce and Carly Houston. Learn the whole children's homes investment model, end to end. 13th and 14th February 2027. Only 8 places.">
