@@ -10,11 +10,6 @@
 
   const BOARDROOM_EVENT = 'boardroom-2027-02-13';
 
-  function fromPinPage() {
-    const path = (location.pathname || '/').replace(/\/+$/, '') || '/';
-    return path === '/pin' || document.documentElement.getAttribute('data-source') === 'pin';
-  }
-
   const f = {
     firstName: document.getElementById('firstName'),
     lastName: document.getElementById('lastName'),
@@ -367,7 +362,7 @@
         phone: f.phone.value.trim(),
         consent: !!(f.consent && f.consent.checked),
         promoCode: appliedCode,
-      }, getAttribution(), fromPinPage() ? { source: 'pin' } : {});
+      }, getAttribution());
       const res = await fetch('/api/create-programme-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -470,7 +465,7 @@
         phone: w.phone.value.trim(),
         marketing: true,
         company: (waitForm.querySelector('.hp') || {}).value || '',
-      }, getAttribution(), fromPinPage() ? { source: 'pin' } : {});
+      }, getAttribution());
       try {
         const res = await fetch('/api/waiting-list', {
           method: 'POST',

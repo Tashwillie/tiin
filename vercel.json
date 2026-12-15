@@ -17,20 +17,20 @@
     { "source": "/mastermind.html", "destination": "/", "statusCode": 301 },
     { "source": "/mastermind-success", "destination": "/", "statusCode": 301 },
     { "source": "/mastermind-success.html", "destination": "/", "statusCode": 301 },
-    { "source": "/_archive/:path*", "destination": "/", "statusCode": 301 }
+    { "source": "/_archive/:path*", "destination": "/", "statusCode": 301 },
+    { "source": "/pin", "destination": "/pinguide", "statusCode": 301 },
+    { "source": "/pin/", "destination": "/pinguide", "statusCode": 301 }
   ],
   "rewrites": [
-    { "source": "/privacy-policy", "destination": "/privacy" },
-    { "source": "/pin", "destination": "/investor-programme" },
-    { "source": "/pin/", "destination": "/investor-programme" }
+    { "source": "/privacy-policy", "destination": "/privacy" }
   ],
   "headers": [
     {
-      "source": "/pin",
+      "source": "/pinguide",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/pin/(.*)",
+      "source": "/pinguide/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
