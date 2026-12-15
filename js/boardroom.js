@@ -238,6 +238,14 @@
       if (disabled) btn.setAttribute('aria-disabled', 'true');
       else btn.removeAttribute('aria-disabled');
     });
+    // The header guide link is not a booking control, but it still greys
+    // to Sold out with the other header booking button it replaced.
+    document.querySelectorAll('[data-nav-guide]').forEach(function (btn) {
+      btn.textContent = disabled ? 'Sold out' : 'Download free guide';
+      btn.classList.toggle('is-sold', !!disabled);
+      if (disabled) btn.setAttribute('aria-disabled', 'true');
+      else btn.removeAttribute('aria-disabled');
+    });
   }
 
   function applyAvailability(data) {
