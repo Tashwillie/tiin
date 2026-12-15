@@ -16,6 +16,10 @@
   canonical.setAttribute('rel', 'canonical');
   canonical.setAttribute('href', 'https://www.tiin.co.uk/pin');
   document.head.appendChild(canonical);
+  document.addEventListener('DOMContentLoaded', function () {
+    var link = document.querySelector('header .nav-link');
+    if (link) link.setAttribute('href', '/pin');
+  });
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -327,7 +331,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
     </a>
     <div class="nav-actions">
       <a href="/investor-programme" class="nav-link">Investor Programme</a>
-      <a href="/#guide" class="nav-cta" data-nav-guide>Download free guide</a>
+      <a href="/#guide" class="nav-cta">Download free guide</a>
     </div>
   </div>
 </header>
