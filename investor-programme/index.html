@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2-Day Foundations Boardroom | Thrive Impact Investors Network</title>
-<meta name="description" content="Two intensive days in person in Brighton with Louis Stedman-Bryce and Carly Houston. Learn the whole children's homes investment model, end to end. 6 and 7 February 2027. Only 8 places.">
+<meta name="description" content="Two intensive days in person in Brighton with Louis Stedman-Bryce and Carly Houston. Learn the whole children's homes investment model, end to end. 13th and 14th February 2027. Only 8 places.">
 <link rel="icon" type="image/png" href="/images/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,6 +258,48 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
 .book-modal .voucher-msg.bad{color:#b3261e}
 @media (max-width:520px){.book-summary div{flex-direction:column;gap:2px}.book-summary dd{text-align:left}}
 @media (max-width:520px){.book-modal .field-grid{grid-template-columns:1fr}.book-modal__panel{padding:22px 18px}}
+.upcoming-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-top:28px}
+.event-card,.included-card{background:var(--white);color:var(--navy);border-radius:18px;padding:28px 26px}
+.event-card h3,.included-card h3{color:var(--navy);margin:0}
+.event-top{display:flex;gap:16px;align-items:flex-start}
+.event-top p{color:var(--navy);font-size:.98rem;margin-top:6px}
+.date-badge{flex-shrink:0;width:78px;background:var(--gold);color:var(--navy);border-radius:14px;text-align:center;padding:10px 6px 12px;line-height:1.05}
+.date-badge span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em}
+.date-badge strong{display:block;font-size:1.28rem;font-weight:800;letter-spacing:-.03em;margin:3px 0}
+.event-price{font-size:clamp(2rem,4vw,2.7rem);font-weight:800;color:var(--navy);margin:22px 0 12px;line-height:1}
+.event-price span{font-size:1.05rem;font-weight:700}
+.seat-bar{display:flex;gap:6px;margin:4px 0 12px}
+.seat-bar i{flex:1;height:10px;border-radius:99px;background:var(--gold);display:block}
+.seat-bar i.booked{background:var(--navy)}
+.places-line{font-size:.98rem;font-weight:700;color:var(--navy);margin-bottom:18px}
+.places-live{border-bottom:2px dashed var(--gold);padding-bottom:1px}
+.fact strong.places-live{display:inline}
+.fact #placesNote{display:block}
+.fact .places-live{color:var(--cream)}
+.event-card .btn{display:block;text-align:center;width:100%;border:0;cursor:pointer}
+.btn.is-sold,.nav-cta.is-sold{background:#c8c9d4;color:#6d7088;border-color:#c8c9d4;pointer-events:none;box-shadow:none;transform:none}
+.btn.is-sold:hover{transform:none;box-shadow:none}
+.btn-wait{display:block;width:100%;margin-top:12px;background:transparent;color:var(--navy);font-weight:800;font:inherit;font-size:1rem;padding:14px 18px;border-radius:999px;border:2px solid var(--navy);cursor:pointer;text-align:center}
+.btn-wait:hover{background:var(--navy);color:var(--gold)}
+.event-guarantee{margin-top:18px;background:#f3f1ea;border-radius:12px;padding:16px 18px}
+.event-guarantee strong{display:block;color:var(--navy);margin-bottom:4px}
+.event-guarantee p{color:var(--navy);font-size:.95rem}
+.sold-banner{background:var(--navy);color:var(--cream);font-weight:800;letter-spacing:.14em;text-align:center;border-radius:10px;padding:12px 16px;margin:16px 0 12px}
+.event-card [hidden]{display:none!important}
+.inc-list{list-style:none;margin:14px 0 8px}
+.inc-list li{position:relative;padding:10px 0 10px 32px;color:var(--navy);border-bottom:1px solid var(--line)}
+.inc-list li::before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' stroke='%23101A5A' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.bonus-box{background:var(--navy);color:var(--cream);border-radius:14px;padding:18px 18px 6px;margin-top:18px}
+.bonus-box .bonus-kicker{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.bonus-box .bonus-worth{color:var(--gold);font-size:1.7rem;font-weight:800;margin:4px 0 8px;line-height:1.1}
+.bonus-box ul{list-style:none}
+.bonus-box li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:.95rem}
+.bonus-box b{color:var(--gold);font-weight:700;white-space:nowrap;text-align:right}
+.book-modal .consent.invalid{color:#b3261e}
+.book-modal .consent .err{display:none;margin-top:6px}
+.book-modal .consent.invalid .err{display:block}
+.book-modal .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:900px){.upcoming-grid{grid-template-columns:1fr}.event-card .btn,.btn-wait{font-size:.98rem}}
 </style>
 </head>
 <body>
@@ -279,7 +321,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
     <span class="eyebrow">The Children's Homes Investor Programme</span>
     <h1>2-Day Foundations Boardroom</h1>
     <p class="intro">Two intensive days in person in Brighton with Louis Stedman-Bryce and Carly Houston. The whole model, end to end, using our Five Principles framework: from finding and assessing a care provider to making sure the numbers work and structuring the lease.</p>
-    <a class="btn js-book" href="#book">Book your place with a £250 deposit</a>
+    <a class="btn js-book" href="#book">Book your place</a>
   </div>
   <figure class="hero-photo">
     <img src="/assets/boardroom-hero-children.jpg" alt="Three children sitting together and smiling indoors." width="1440" height="810">
@@ -287,10 +329,10 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
 </div></section>
 
 <div class="facts"><div class="wrap">
-  <div class="fact"><small>Dates</small><strong>Sat 6 and Sun 7 Feb 2027</strong><span>Sat 9.30am start · Sun 5pm finish</span></div>
+  <div class="fact"><small>Format</small><strong>2 full days, in person</strong><span>The whole model, end to end</span></div>
   <div class="fact"><small>Venue</small><strong>Forder House</strong><span>1 Trafalgar Court, Brighton BN1 4FB</span></div>
-  <div class="fact"><small>Price</small><strong>£3,000 + VAT</strong></div>
-  <div class="fact"><small>Limited places</small><strong>Only 8 available</strong><span>a small, focused group by design</span></div>
+  <div class="fact"><small>Next dates</small><strong>13th &amp; 14th Feb 2027</strong><span>Book now to secure your seat</span></div>
+  <div class="fact"><small>Limited places</small><strong class="places-live" id="placesStrip">Checking places…</strong><span id="placesNote">a small, focused group by design</span></div>
 </div></div>
 
 <section class="market"><div class="wrap">
@@ -317,7 +359,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
     <div class="ir-stack">
       <div class="ir-card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg><h4>Round one table</h4><p>A small group of eight, so every question gets answered.</p></div>
       <div class="ir-card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><h4>Real deals on screen</h4><p>Live examples worked through together, not theory.</p></div>
-      <div class="ir-card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h4>Direct access</h4><p>Time with Louis and Carly across the whole weekend.</p></div>
+      <div class="ir-card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h4>Direct access</h4><p>Time with Louis and Carly across both days.</p></div>
     </div>
     <div class="ir-card ir-feature"><img src="/images/carly_present2.jpg" alt="Carly Houston presenting at a TIIN session in Brighton"></div>
   </div>
@@ -348,14 +390,14 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
   <p class="lead">The same five principles we apply to every project, in order, because each one builds on the one before.</p>
   <div class="days">
     <div class="day">
-      <div class="day-head"><h3>Day one · Saturday</h3><span>FROM 9.30AM</span></div>
+      <div class="day-head"><h3>Day one, from 9.30am</h3></div>
       <div class="principle"><div class="num">1</div><div><h3>Care Comes First</h3><p>Start with the children and the care, not the building, and find a provider you can trust.</p></div></div>
       <div class="principle"><div class="num">2</div><div><h3>Verify Demand</h3><p>Where there's a real, local need, and the evidence to prove it.</p></div></div>
       <div class="principle"><div class="num">3</div><div><h3>Financial Viability</h3><p>Making sure the numbers work, for the provider and for you.</p></div></div>
       <p style="margin-top:14px;color:var(--muted);font-size:.95rem">Followed by dinner together in the evening with Louis, Carly and the other delegates.</p>
     </div>
     <div class="day">
-      <div class="day-head"><h3>Day two · Sunday</h3><span>FINISH 5PM</span></div>
+      <div class="day-head"><h3>Day two, finishes at 5pm</h3></div>
       <div class="principle"><div class="num">4</div><div><h3>Regulation &amp; Compliance</h3><p>Planning, suitability and Ofsted registration, confirmed before you buy.</p></div></div>
       <div class="principle"><div class="num">5</div><div><h3>Legal &amp; Lease Structuring</h3><p>The lease terms that protect your investment, agreed with your provider.</p></div></div>
       <div class="principle"><div class="num">★</div><div><h3>Bringing it together</h3><p>How it all fits, and your next steps into the Graduate Academy.</p></div></div>
@@ -364,7 +406,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">By Sunday afternoon, you will have</span>
+  <span class="eyebrow">By the end of the second day, you will have</span>
   <div class="grid4" style="margin-top:8px">
     <div class="card outcome"><div class="n">01</div><h3>A clear investment strategy</h3><p>All five principles understood in full, in order.</p></div>
     <div class="card outcome"><div class="n">02</div><h3>A way to choose your partner</h3><p>The method to assess and select a care provider.</p></div>
@@ -383,14 +425,14 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
 
 <section class="dark"><div class="wrap">
   <span class="eyebrow">What's included</span>
-  <h2>Everything you need across the weekend</h2>
+  <h2>Everything you need across the two days</h2>
   <p class="lead">Small, interactive and practical, with the support to keep going afterwards.</p>
   <ul class="ticks">
-    <li>A one-to-one onboarding and strategy session before the weekend, so we can tailor the two days to your goals</li>
+    <li>A one-to-one onboarding and strategy session before the two days, so we can tailor the two days to your goals</li>
     <li>The option to submit a live deal for review, with the most useful for the group selected</li>
-    <li>Lunch and refreshments on both days, plus Saturday dinner</li>
+    <li>Lunch and refreshments on both days, plus dinner on the evening of the first day</li>
     <li>A printed workbook to keep</li>
-    <li>Introductions to our trusted contacts: brokers, project managers, a solicitor who knows children's homes leases, a surveyor, a planning consultant and an accountant</li>
+    <li>Introductions to our professional network: brokers, project managers, a solicitor who knows children's homes leases, a surveyor, a planning consultant and an accountant</li>
     <li>A certificate of completion</li>
   </ul>
 </div></section>
@@ -405,20 +447,20 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
 
 <section style="background:var(--cream)"><div class="wrap">
   <span class="eyebrow">Bonus value: when you join, you also receive</span>
-  <h2>Bonuses worth over £4,400 + VAT</h2>
+  <h2>Bonuses worth over £5,000 + VAT</h2>
   <div class="grid4" style="margin-top:28px">
-    <div class="card bonus"><h3>Six months in the Graduate Academy</h3><p>Coaching, mentoring, the deal clinic and guest sessions, free for six months.</p><span class="val">Worth £900 + VAT</span></div>
+    <div class="card bonus"><h3>Six months in the Graduate Academy</h3><p>Coaching, mentoring, the deal clinic and guest sessions, free for six months.</p><span class="val">Worth £1,500 + VAT</span></div>
     <div class="card bonus"><h3>Commercial lease template</h3><p>A lease like this typically costs thousands of pounds to have drafted.</p><span class="val">Worth £3,500 + VAT</span></div>
     <div class="card bonus"><h3>Financial modelling tool</h3><p>Shows what you can spend on a project, based on the weekly care fee.</p><span class="val">Included</span></div>
     <div class="card bonus"><h3>Due diligence matrix</h3><p>58 questions to assess a care provider before you commit to a lease.</p><span class="val">Included</span></div>
   </div>
-  <div class="bonus-total"><strong>Over £4,400 + VAT of bonus value</strong><span>The lease template alone typically costs more to have drafted than the Boardroom price.</span></div>
+  <div class="bonus-total"><strong>Over £5,000 + VAT of bonus value</strong><span>The lease template alone typically costs more to have drafted than the Boardroom price.</span></div>
 </div></section>
 
 <section style="background:var(--white)" id="academy"><div class="wrap">
   <span class="eyebrow">After the two days</span>
   <h2>The Graduate Academy</h2>
-  <p class="lead">When the weekend ends, you graduate into the Graduate Academy. It's a separate online membership, free for your first six months, where you put the model into practice with our support.</p>
+  <p class="lead">When the two days end, you join the Graduate Academy. It's a separate online membership, free for your first six months, where you put the model into practice with our support.</p>
   <div class="grid3 ga-grid">
     <div class="card accent"><h3>Ongoing support</h3><p>Online group coaching and mentoring, the deal clinic, and help working through your own projects and due diligence.</p></div>
     <div class="card accent"><h3>Sector updates</h3><p>Regular updates on what's changing in children's services, regulation and the market.</p></div>
@@ -461,13 +503,50 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
   </div>
 </div></section>
 
-<section class="dark" id="book"><div class="wrap price-box">
-  <div class="places">ONLY 8 PLACES AVAILABLE</div>
-  <p class="price">£3,000 <small>+ VAT</small></p>
-  <p>A £250 deposit (including VAT) secures your place and counts towards the fee. The balance is due within 14 days of booking.</p>
-  <p style="margin:28px 0"><a class="btn js-book" href="#book">Book one of the 8 places</a></p>
-  <p style="font-size:.95rem">We keep the group small by design, so everyone gets time with us and every question gets answered.</p>
-  <div class="guarantee"><strong>Our guarantee:</strong> if it isn't for you, tell us by lunchtime on the first day and we'll refund your balance in full.</div>
+<section class="dark upcoming" id="book"><div class="wrap">
+  <span class="eyebrow">Upcoming events</span>
+  <h2>Book your place at the next Boardroom</h2>
+  <div class="upcoming-grid">
+    <article class="event-card">
+      <div class="event-top">
+        <div class="date-badge" aria-hidden="true"><span>FEB</span><strong>13-14</strong><span>2027</span></div>
+        <div>
+          <h3>2-Day Foundations Boardroom</h3>
+          <p>13th &amp; 14th Feb 2027<br>Forder House, Brighton</p>
+        </div>
+      </div>
+      <p class="event-price" id="eventPrice">£3,000 <span>+ VAT</span></p>
+      <div class="sold-banner" id="soldBanner" hidden>SOLD OUT</div>
+      <div class="seat-bar" id="seatBar" role="img" aria-label="Places"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="places-line" id="placesLine"><span class="places-live" id="placesCard">Checking places…</span> · book now to secure your seat</p>
+      <a class="btn js-book" href="#book">Book your place</a>
+      <button type="button" class="btn-wait js-wait">Put me on the waiting list for the next event</button>
+      <div class="event-guarantee">
+        <strong>Our guarantee</strong>
+        <p>If it isn't for you, tell us by lunchtime on the first day and we'll refund you in full.</p>
+      </div>
+    </article>
+    <aside class="included-card">
+      <h3>What's included</h3>
+      <ul class="inc-list">
+        <li>Two days in person with Louis and Carly</li>
+        <li>A one-to-one onboarding and strategy session before the two days</li>
+        <li>Lunch and refreshments both days, plus dinner on the first evening</li>
+        <li>A printed workbook, plus tools and templates to keep</li>
+        <li>Introductions to our professional network</li>
+      </ul>
+      <div class="bonus-box">
+        <p class="bonus-kicker">Plus bonuses worth over</p>
+        <p class="bonus-worth">£5,000 + VAT</p>
+        <ul>
+          <li><span>Six months in the Graduate Academy</span><b>£1,500 + VAT</b></li>
+          <li><span>Commercial lease template</span><b>£3,500 + VAT</b></li>
+          <li><span>Financial modelling tool</span><b>Included</b></li>
+          <li><span>Due diligence matrix (58 questions)</span><b>Included</b></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </div></section>
 
 
@@ -500,7 +579,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
   <p class="disclaimer">For general education only; not financial, investment, tax or legal advice, and nothing on this page is a recommendation to invest. Thrive Impact Investors Network is not authorised or regulated by the Financial Conduct Authority. Property investment carries risk, including the risk of losing capital. Take independent professional advice before making any investment decision.</p>
 </div></footer>
 
-<div class="sticky-cta"><a class="btn js-book" href="#book">Book your place · £250 deposit</a></div>
+<div class="sticky-cta"><a class="btn js-book" href="#book">Book your place</a></div>
 
 <div class="book-modal" id="bookModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
   <div class="book-modal__backdrop" data-close-book></div>
@@ -508,11 +587,10 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
     <button type="button" class="book-modal__close" data-close-book aria-label="Close">&times;</button>
     <span class="book-modal__eyebrow">2-Day Foundations Boardroom</span>
     <h2 id="bookModalTitle">Book your place</h2>
-    <p class="book-modal__sub">Pay your £250 deposit (including VAT) securely. It counts towards the fee.</p>
+    <p class="book-modal__sub">Pay the full fee securely. The price shown includes VAT.</p>
     <dl class="book-summary" id="bookSummary">
-      <div><dt>Price</dt><dd><span id="sumNet">£3,000 + VAT</span> <small>(<span id="sumGross">£3,600</span> including VAT)</small></dd></div>
-      <div><dt>Pay now</dt><dd>£250 deposit <small>(including VAT)</small></dd></div>
-      <div><dt>Balance due within 14 days</dt><dd><span id="sumBalance">£3,350</span> <small>(including VAT)</small></dd></div>
+      <div><dt>Price</dt><dd id="sumNet">£3,000 + VAT</dd></div>
+      <div><dt>Total due now</dt><dd><span id="sumGross">£3,600</span> <small>(including VAT)</small></dd></div>
     </dl>
     <form id="bookForm" novalidate>
       <div class="book-step" id="stepDetails">
@@ -557,12 +635,59 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
         <div class="who">Paying as <strong id="whoName"></strong> · <span id="whoEmail"></span> · <a id="editDetails" href="#">edit</a></div>
         <div id="payment-element"></div>
         <div class="book-actions">
-          <button type="button" id="payBtn" class="btn">Pay £250 deposit</button>
+          <button type="button" id="payBtn" class="btn">Pay £3,600</button>
         </div>
         <div class="book-secure">Secured by Stripe · Visa, Mastercard, Amex and Apple/Google Pay</div>
       </div>
       <div id="payError" class="pay-error" hidden></div>
     </form>
+  </div>
+</div>
+
+<div class="book-modal" id="waitModal" hidden role="dialog" aria-modal="true" aria-labelledby="waitModalTitle">
+  <div class="book-modal__backdrop" data-close-wait></div>
+  <div class="book-modal__panel">
+    <button type="button" class="book-modal__close" data-close-wait aria-label="Close">&times;</button>
+    <form id="waitForm" novalidate>
+      <span class="book-modal__eyebrow">Next Boardroom</span>
+      <h2 id="waitModalTitle">Join the waiting list</h2>
+      <p class="book-modal__sub">Leave your details and we'll tell you when the next dates open.</p>
+      <div class="field-grid">
+        <div class="field full">
+          <label for="waitName">Name</label>
+          <input id="waitName" name="name" type="text" autocomplete="name" required>
+          <span class="err">Please enter your name.</span>
+        </div>
+        <div class="field full">
+          <label for="waitEmail">Email</label>
+          <input id="waitEmail" name="email" type="email" autocomplete="email" required>
+          <span class="err">Please enter a valid email address.</span>
+        </div>
+        <div class="field full">
+          <label for="waitPhone">Phone</label>
+          <input id="waitPhone" name="phone" type="tel" autocomplete="tel" required>
+          <span class="err">Please enter your phone number.</span>
+        </div>
+      </div>
+      <label class="consent" id="waitConsentRow">
+        <input type="checkbox" id="waitMarketing" name="marketing" required>
+        <span>Send me the free guide and TiiN's emails that follow on from it: guide download, sector updates, event and programme news, special offers and free resources. I understand the guide comes with these emails, and I can unsubscribe at any time.<span class="err">Please tick the box to get the guide.</span></span>
+      </label>
+      <p class="book-secure" style="text-align:left;margin-top:10px">See our <a href="/privacy">privacy policy</a>.</p>
+      <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="book-actions">
+        <button type="submit" id="waitSubmit" class="btn">Put me on the waiting list</button>
+      </div>
+      <div id="waitError" class="pay-error" hidden></div>
+    </form>
+    <div id="waitDone" hidden>
+      <span class="book-modal__eyebrow">Thank you</span>
+      <h2>You're on the list</h2>
+      <p class="book-modal__sub">We'll email <strong id="waitDoneEmail"></strong> when the next Boardroom dates open.</p>
+      <div class="book-actions">
+        <button type="button" class="btn" data-close-wait>Close</button>
+      </div>
+    </div>
   </div>
 </div>
 

@@ -1,5 +1,6 @@
 const { stripeClient, json } = require('../lib/stripe');
-const { syncPaidContact, applyRefund } = require('../lib/ghl');
+const { syncPaidContact, applyRefund, alertSupport } = require('../lib/ghl');
+const { reviewSucceededPayment } = require('../lib/boardroom-availability');
 
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
@@ -63,7 +64,17 @@ module.exports = async function handler(req, res) {
 
   try {
     if (event.type === 'payment_intent.succeeded') {
-      await syncPaidContact(event.data.object, event.livemode, { stripeEventId: event.id });
+      const intent = event.data.object;
+      try {
+        const cap = await reviewSucceededPayment(stripe, intent);
+        if (cap.oversold) {
+          if (intent.metadata) intent.metadata.oversold = 'true';
+          alertSupport(`Boardroom place cap exceeded by payment ${intent.id}. Review before confirming the seat.`);
+        }
+      } catch (err) {
+        console.error('[webhook] boardroom cap', err.message);
+      }
+      await syncPaidContact(intent, event.livemode, { stripeEventId: event.id });
     } else if (event.type === 'charge.refunded') {
       const charge = event.data.object;
       if (!fullyRefunded(charge)) {
