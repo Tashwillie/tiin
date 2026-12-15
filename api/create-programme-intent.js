@@ -12,7 +12,6 @@ const {
   BOARDROOM_EVENT_DATES,
   loadAvailability,
 } = require('../lib/boardroom-availability');
-const { isPinSource } = require('../lib/pin-source');
 
 function pounds(pence) {
   return (pence / 100).toFixed(2);
@@ -60,7 +59,6 @@ module.exports = async function handler(req, res) {
         price_ex_vat: pounds(price.net),
         price_inc_vat: pounds(price.gross),
         ...(price.code ? { promoCode: price.code } : {}),
-        ...(isPinSource({ source: body.source, landing_page: buyer.landing_page }) ? { source: 'pin' } : {}),
       },
     });
     if (result.error) return json(res, result.status || 503, { error: result.error });

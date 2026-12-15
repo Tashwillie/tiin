@@ -2,26 +2,6 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<script>
-(function () {
-  var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
-  var pin = path === '/pin';
-  document.documentElement.setAttribute('data-source', pin ? 'pin' : 'programme');
-  if (!pin) return;
-  var robots = document.createElement('meta');
-  robots.setAttribute('name', 'robots');
-  robots.setAttribute('content', 'noindex, nofollow');
-  document.head.appendChild(robots);
-  var canonical = document.createElement('link');
-  canonical.setAttribute('rel', 'canonical');
-  canonical.setAttribute('href', 'https://www.tiin.co.uk/pin');
-  document.head.appendChild(canonical);
-  document.addEventListener('DOMContentLoaded', function () {
-    var link = document.querySelector('header .nav-link');
-    if (link) link.setAttribute('href', '/pin');
-  });
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2-Day Foundations Boardroom | Thrive Impact Investors Network</title>
 <meta name="description" content="Two intensive days in person in Brighton with Louis Stedman-Bryce and Carly Houston. Learn the whole children's homes investment model, end to end. 13th and 14th February 2027. Only 8 places.">
@@ -332,8 +312,8 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
       <img src="/assets/logo-new.png" alt="Thrive Impact Investors Network" class="nav-logo">
     </a>
     <div class="nav-actions">
-      <a href="/investor-programme" class="nav-link">Investor Programme</a>
-      <a href="/#guide" class="nav-cta">Download free guide</a>
+      <a href="/" class="nav-link">Home</a>
+      <a href="#book" class="nav-cta js-book">Book your place</a>
     </div>
   </div>
 </header>
@@ -693,7 +673,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:48px 0 3
       </div>
       <label class="consent" id="waitConsentRow">
         <input type="checkbox" id="waitMarketing" name="marketing" required>
-        <span>Send me the free guide and TiiN's emails that follow on from it: guide download, sector updates, event and programme news, special offers and free resources. I understand the guide comes with these emails, and I can unsubscribe at any time.<span class="err">Please tick the box to get the guide.</span></span>
+        <span>I'm interested in joining the 2-Day Foundations Boardroom. Let me know when the next dates are announced, and send me TiiN's sector updates, event and programme news, special offers and free resources. I can unsubscribe at any time.<span class="err">Please tick the box to join the waiting list.</span></span>
       </label>
       <p class="book-secure" style="text-align:left;margin-top:10px">See our <a href="/privacy">privacy policy</a>.</p>
       <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
