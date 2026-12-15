@@ -22,21 +22,19 @@
 <meta name="twitter:image" content="https://www.tiin.co.uk/assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
 
 <header class="top" id="topnav">
   <div class="inner">
-    <a href="/" class="nav-brand">
-      <!-- The named file "2026-11-12 TiiN logo - navy (for light backgrounds).png" was not attached.
-           This is the navy wordmark already published on tiin.co.uk (assets/logo-new.png). -->
+    <a href="#top" class="nav-brand">
       <img src="assets/logo-new.png" alt="Thrive Impact Investors Network" class="nav-logo">
     </a>
     <div class="nav-actions">
-      <a href="/investor-programme" class="nav-cta nav-cta-programme">Children's Homes Investor Programme</a>
-      <button type="button" class="nav-cta" data-open-guide>Download our free guide</button>
+      <a href="/investor-programme" class="nav-link">Investor Programme</a>
+      <a href="#guide" class="nav-cta js-guide">Download free guide</a>
     </div>
   </div>
 </header>
@@ -52,8 +50,11 @@
       <p class="lead reveal d2">
         A network for investors who never compromise on quality, safety or care, and who understand that sustainable returns come as a result of doing it properly.
       </p>
+      <p class="hero-guide reveal d3">
+        As a starting point, we've created a free guide, <em>The Responsible Investor's Guide to Children's Homes</em>. It explains how the model works, the Five Principles we apply to every project, and seven checks to make on any care provider.
+      </p>
       <div class="hero-actions reveal d3">
-        <button type="button" class="btn btn-primary" data-open-guide>Download our free guide <span class="arrow">→</span></button>
+        <a href="#guide" class="btn btn-primary js-guide">Download free guide <span class="arrow">→</span></a>
       </div>
     </div>
     <div class="hero-media">
@@ -105,7 +106,10 @@
     <div class="stat-grid">
       <div class="big-number reveal">1,240</div>
       <div class="context reveal d1">
-        <p>children in care placed with unregistered carers or providers in England (DfE, March 2026)</p>
+        <p style="font-size: 1.3rem; margin-bottom: 20px;"><strong>This is the number of children in care who were placed with unregistered carers or providers in England on 31 March 2026.</strong></p>
+        <p>In 2025/26, Ofsted investigated 850 potentially unregistered providers and found that 710 should have been registered as children's homes.</p>
+        <p>There is a shortage of quality, suitable, compliant children's homes. Responsible capital can be part of the solution, but only when it's built on the right foundations.</p>
+        <div class="source">Sources: Department for Education, March 2026; Ofsted annual report 2025/26</div>
       </div>
     </div>
   </div>
@@ -288,7 +292,7 @@
     <div class="narrow reveal">
       <h2>Want to learn more?</h2>
       <div class="guide-actions">
-        <button type="button" class="btn btn-primary" data-open-guide>Download our free guide <span class="arrow">→</span></button>
+        <a href="#guide" class="btn btn-primary js-guide">Download free guide <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
@@ -300,9 +304,14 @@
       <div class="footer-brand">
         <div class="footer-lockup">
           <div class="footer-parent">Thrive Impact Investors Network</div>
+          <div class="tagline">Founder-led education, operational insight and ethical investment positioning for long-term sustainable growth.</div>
         </div>
       </div>
-      <div class="tagline">Founder-led education, operational insight and ethical investment positioning for long-term sustainable growth.</div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/investor-programme">Investor Programme</a>
+        <a href="#guide" class="js-guide">Download free guide</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
     </div>
     <div class="footer-copy">
       © 2026 Thrive Impact Investors Network. All rights reserved.
@@ -311,40 +320,100 @@
 </footer>
 
 <div class="sticky-cta" id="stickyCta">
-  <button type="button" data-open-guide>Download our free guide <span aria-hidden="true">→</span></button>
+  <a href="#guide" class="js-guide">Download free guide <span aria-hidden="true">→</span></a>
 </div>
 
 <div class="guide-modal" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
   <div class="guide-modal__backdrop" data-close-guide></div>
   <div class="guide-modal__panel">
     <button type="button" class="guide-modal__close" data-close-guide aria-label="Close">&times;</button>
-    <h2 id="guideModalTitle">Download our free guide</h2>
-    <p class="guide-modal__sub" id="guideModalIntro">Tell us where to reach you, then your guide will download.</p>
+
     <form id="guideForm" novalidate>
-      <div class="field-grid">
-        <div class="field">
-          <label for="guideFirstName">First name</label>
-          <input id="guideFirstName" name="firstName" type="text" autocomplete="given-name" required>
-          <span class="err">Please enter your first name.</span>
+      <span class="guide-modal__eyebrow">Free guide</span>
+      <h2 id="guideModalTitle">The Responsible Investor's Guide to Children's Homes</h2>
+      <p class="guide-modal__sub">How the model works, the Five Principles we apply to every project, and seven checks to make on any care provider.</p>
+
+      <div class="g-grid">
+        <div class="g-field">
+          <label for="gFirst">First name</label>
+          <input id="gFirst" name="firstName" type="text" autocomplete="given-name" required>
+          <span class="g-err">Please enter your first name.</span>
         </div>
-        <div class="field">
-          <label for="guideLastName">Last name</label>
-          <input id="guideLastName" name="lastName" type="text" autocomplete="family-name">
+        <div class="g-field">
+          <label for="gLast">Last name</label>
+          <input id="gLast" name="lastName" type="text" autocomplete="family-name" required>
+          <span class="g-err">Please enter your last name.</span>
         </div>
-        <div class="field full">
-          <label for="guideEmail">Email</label>
-          <input id="guideEmail" name="email" type="email" autocomplete="email" required>
-          <span class="err">Please enter a valid email address.</span>
+        <div class="g-field g-full">
+          <label for="gEmail">Email</label>
+          <input id="gEmail" name="email" type="email" autocomplete="email" required>
+          <span class="g-err">Please enter a valid email address.</span>
+        </div>
+        <div class="g-field g-full">
+          <label for="gPhone">Mobile number <span class="g-opt">(optional)</span></label>
+          <input id="gPhone" name="phone" type="tel" autocomplete="tel">
         </div>
       </div>
-      <div class="guide-actions">
-        <button type="submit" class="btn btn-primary" id="guideSubmit">Download our free guide <span class="arrow">→</span></button>
-      </div>
-      <p class="guide-note" id="guideThanks" hidden>Your guide is downloading.</p>
+
+      <fieldset class="g-q" id="gQ1">
+        <legend>1. Which best describes you?</legend>
+        <label class="g-choice"><input type="radio" name="investorType" value="experienced"><span>I'm an experienced property investor (buy-to-let, HMOs, development)</span></label>
+        <label class="g-choice"><input type="radio" name="investorType" value="business"><span>I run or have built a business, and I'm looking at property</span></label>
+        <label class="g-choice"><input type="radio" name="investorType" value="pension"><span>I invest through a pension, such as a SSAS</span></label>
+        <label class="g-choice"><input type="radio" name="investorType" value="new"><span>I'm new to property investing</span></label>
+        <label class="g-choice"><input type="radio" name="investorType" value="care"><span>I work in children's care or the care sector</span></label>
+        <label class="g-choice"><input type="radio" name="investorType" value="other"><span>Other (please give details)</span></label>
+        <input type="text" id="gOther" name="investorTypeOther" class="g-other" placeholder="Please give details" hidden>
+        <span class="g-err">Please choose one.</span>
+      </fieldset>
+
+      <fieldset class="g-q" id="gQ2">
+        <legend>2. Where are you with investing in children's homes?</legend>
+        <label class="g-choice"><input type="radio" name="stage" value="exploring"><span>Just exploring</span></label>
+        <label class="g-choice"><input type="radio" name="stage" value="researching"><span>Researching, and hoping to invest in the next 12 months</span></label>
+        <label class="g-choice"><input type="radio" name="stage" value="ready"><span>Ready to invest, or looking at a project now</span></label>
+        <label class="g-choice"><input type="radio" name="stage" value="invested"><span>I've already invested in a children's home</span></label>
+        <span class="g-err">Please choose one.</span>
+      </fieldset>
+
+      <fieldset class="g-q" id="gQ3">
+        <legend>3. What matters most to you in an investment? <span class="g-opt">(choose up to two)</span></legend>
+        <label class="g-choice"><input type="checkbox" name="priorities" value="long-term-income"><span>Long-term, steady income</span></label>
+        <label class="g-choice"><input type="checkbox" name="priorities" value="short-term-profit"><span>Short-term profit, such as buying, adding value and selling</span></label>
+        <label class="g-choice"><input type="checkbox" name="priorities" value="positive-difference"><span>Making a positive difference</span></label>
+        <label class="g-choice"><input type="checkbox" name="priorities" value="secure-hands-off"><span>Something secure and hands-off</span></label>
+        <label class="g-choice"><input type="checkbox" name="priorities" value="diversifying"><span>Diversifying away from standard property</span></label>
+        <span class="g-err">Please choose one or two.</span>
+      </fieldset>
+
+      <label class="g-consent" id="gConsentRow">
+        <input type="checkbox" id="gMarketing" name="marketing" required>
+        <span>Send me the free guide and TiiN's emails that follow on from it: guide download, sector updates, event and programme news, special offers and free resources. I understand the guide comes with these emails, and I can unsubscribe at any time.</span>
+      </label>
+      <span class="g-err g-consent-err" id="gConsentErr">Please tick the box to get the guide.</span>
+      <label class="g-consent" id="gWhatsappRow" hidden>
+        <input type="checkbox" id="gWhatsapp" name="whatsapp">
+        <span>I'm happy to receive these by WhatsApp or text.</span>
+      </label>
+
+      <input type="text" name="company" class="g-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="btn btn-primary g-submit" id="gSubmit">Download free guide <span class="arrow">→</span></button>
+      <p class="g-note">We'll email you the guide and add you to our mailing list. Unsubscribe any time. See our <a href="/privacy">privacy policy</a>.</p>
+      <div class="g-error" id="gError" hidden></div>
     </form>
+
+    <div class="g-done" id="guideDone" hidden>
+      <span class="guide-modal__eyebrow">Thank you</span>
+      <h2>Your guide is on its way</h2>
+      <p class="guide-modal__sub">We've sent a copy to <strong id="gDoneEmail"></strong>. If it isn't in your inbox in a few minutes, check your spam folder.</p>
+      <a class="btn btn-primary" id="gDownload" href="#" target="_blank" rel="noopener" hidden>Download the guide now <span class="arrow">→</span></a>
+      <p class="g-note">Ready for the next step? <a href="/investor-programme">Find out about the Investor Programme</a>.</p>
+    </div>
   </div>
 </div>
 
 <script src="js/index.js"></script>
+<script src="js/guide.js"></script>
 </body>
 </html>

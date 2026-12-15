@@ -18,6 +18,87 @@
 
   let stripe, elements, paymentElement, mounted = false, busy = false;
   let lastFocus = null;
+  let appliedCode = '';
+
+  const voucher = {
+    input: document.getElementById('voucherCode'),
+    apply: document.getElementById('applyVoucher'),
+    msg: document.getElementById('voucherMsg'),
+    net: document.getElementById('sumNet'),
+    gross: document.getElementById('sumGross'),
+    balance: document.getElementById('sumBalance'),
+  };
+
+  function money(pence) {
+    const pounds = pence / 100;
+    return '£' + pounds.toLocaleString('en-GB', {
+      minimumFractionDigits: pence % 100 ? 2 : 0,
+      maximumFractionDigits: 2,
+    });
+  }
+
+  function showPrice(p) {
+    voucher.net.textContent = money(p.net) + ' + VAT';
+    voucher.gross.textContent = money(p.gross);
+    voucher.balance.textContent = money(p.balance);
+  }
+
+  function setVoucherMsg(text, kind) {
+    voucher.msg.textContent = text || '';
+    voucher.msg.hidden = !text;
+    voucher.msg.classList.toggle('ok', kind === 'ok');
+    voucher.msg.classList.toggle('bad', kind === 'bad');
+  }
+
+  const STANDARD_PRICE = { net: 300000, gross: 360000, balance: 335000 };
+
+  async function applyVoucher() {
+    const code = voucher.input.value.trim();
+    if (!code) {
+      appliedCode = '';
+      showPrice(STANDARD_PRICE);
+      setVoucherMsg('Enter a voucher code.', 'bad');
+      return;
+    }
+    voucher.apply.disabled = true;
+    setVoucherMsg('Checking…');
+    try {
+      const res = await fetch('/api/boardroom-voucher', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code }),
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        appliedCode = '';
+        showPrice(STANDARD_PRICE);
+        setVoucherMsg(data.error || 'That voucher code is not valid.', 'bad');
+        return;
+      }
+      appliedCode = data.code;
+      voucher.input.value = data.code;
+      showPrice(data);
+      setVoucherMsg(data.code + ' applied. Your price is now ' + money(data.net) + ' + VAT.', 'ok');
+    } catch (e) {
+      setVoucherMsg('Could not check that code. Please try again.', 'bad');
+    } finally {
+      voucher.apply.disabled = false;
+    }
+  }
+
+  if (voucher.input && voucher.apply) {
+    voucher.apply.addEventListener('click', applyVoucher);
+    voucher.input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); applyVoucher(); }
+    });
+    voucher.input.addEventListener('input', function () {
+      if (appliedCode && voucher.input.value.trim().toUpperCase() !== appliedCode) {
+        appliedCode = '';
+        showPrice(STANDARD_PRICE);
+        setVoucherMsg('');
+      }
+    });
+  }
 
   function showError(msg) {
     errorBox.textContent = msg || '';
@@ -99,7 +180,7 @@
         theme: 'flat',
         variables: {
           colorPrimary: '#101A5A',
-          colorText: '#07073A',
+          colorText: '#101A5A',
           colorBackground: '#ffffff',
           colorDanger: '#b3261e',
           fontFamily: 'Inter, system-ui, sans-serif',
@@ -150,6 +231,10 @@
   toPaymentBtn.addEventListener('click', async function () {
     showError('');
     if (!validateDetails()) return;
+    if (voucher.input && voucher.input.value.trim() && !appliedCode) {
+      await applyVoucher();
+      if (!appliedCode) return;
+    }
     toPaymentBtn.disabled = true;
     const ready = await ensureStripe();
     if (!ready) { toPaymentBtn.disabled = false; return; }
@@ -190,6 +275,7 @@
         email: f.email.value.trim(),
         phone: f.phone.value.trim(),
         consent: !!(f.consent && f.consent.checked),
+        promoCode: appliedCode,
       }, getAttribution());
       const res = await fetch('/api/create-programme-intent', {
         method: 'POST',
@@ -227,4 +313,11 @@
       payBtn.disabled = false;
     }
   });
+
+  const topnav = document.getElementById('topnav');
+  if (topnav) {
+    window.addEventListener('scroll', function () {
+      topnav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+  }
 })();
