@@ -20,7 +20,9 @@
     { "source": "/_archive/:path*", "destination": "/", "statusCode": 301 }
   ],
   "rewrites": [
-    { "source": "/privacy-policy", "destination": "/privacy" }
+    { "source": "/privacy-policy", "destination": "/privacy" },
+    { "source": "/pin", "destination": "/investor-programme" },
+    { "source": "/pin/", "destination": "/investor-programme" }
   ],
   "headers": [
     {

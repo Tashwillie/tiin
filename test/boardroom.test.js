@@ -15,6 +15,7 @@ const { priceFor, standardPrice, resolveBoardroomPrice } = require('../lib/board
 const { parseGuideRequest, planGuideTags, guideNote } = require('../lib/guide');
 const { assertSendable, planBoardroomTags, paymentKind } = require('../lib/ghl');
 const { parseWaitingList, waitingListTags } = require('../lib/interest');
+const { boardroomStaffMail } = require('../lib/ghl-mail');
 
 function promoStripe(promo) {
   return {
@@ -245,6 +246,77 @@ test('the waiting list requires the same opt-in and uses a waiting-list tag', ()
   const tags = waitingListTags(lead);
   assert.deepEqual(tags, ['waiting-list', 'source | website', 'marketing consent']);
   assert.doesNotThrow(() => assertSendable(tags));
+});
+
+test('signups from /pin are tagged source | pin and the main page is not', () => {
+  const pinBooking = planBoardroomTags(true, {
+    source: 'pin',
+    landing_page: '/pin',
+    consent: 'true',
+    promoCode: 'PIN1000',
+  });
+  assert.ok(pinBooking.includes('boardroom-booked'));
+  assert.ok(pinBooking.includes('source | pin'));
+  assert.ok(pinBooking.includes('did | used code pin1000'));
+  assert.equal(pinBooking.includes('pin'), false);
+  assert.doesNotThrow(() => assertSendable(pinBooking));
+
+  const mainBooking = planBoardroomTags(true, {
+    landing_page: '/investor-programme',
+    promoCode: 'PIN1000',
+    consent: 'true',
+  });
+  assert.ok(mainBooking.includes('boardroom-booked'));
+  assert.equal(mainBooking.includes('source | pin'), false);
+
+  const pinWait = parseWaitingList({
+    name: 'Grace Hopper',
+    email: 'grace@example.com',
+    phone: '07000 111222',
+    marketing: true,
+    source: 'pin',
+    landing_page: '/pin',
+  });
+  const waitTags = waitingListTags(pinWait);
+  assert.ok(waitTags.includes('waiting-list'));
+  assert.ok(waitTags.includes('source | pin'));
+  assert.equal(waitTags.includes('pin'), false);
+  assert.doesNotThrow(() => assertSendable(waitTags));
+
+  const guide = parseGuideRequest({
+    firstName: 'Ada',
+    lastName: 'Lovelace',
+    email: 'ada@example.com',
+    phone: '07123456789',
+    investorType: 'new',
+    stage: 'exploring',
+    priorities: ['long-term-income'],
+    marketing: true,
+    landing_page: '/pin',
+  });
+  const guideTags = planGuideTags(guide);
+  assert.ok(guideTags.includes('did | downloaded guide'));
+  assert.ok(guideTags.includes('type | new to property'));
+  assert.ok(guideTags.includes('source | pin'));
+  assert.equal(guideTags.includes('pin'), false);
+  assert.doesNotThrow(() => assertSendable(guideTags));
+
+  const pinMail = boardroomStaffMail({
+    source: 'pin',
+    firstName: 'Ada',
+    lastName: 'Lovelace',
+    email: 'ada@example.com',
+    phone: '07123456789',
+    price_inc_vat: '3600.00',
+  }, true);
+  assert.match(pinMail.html, /from PIN page/);
+  const mainMail = boardroomStaffMail({
+    landing_page: '/investor-programme',
+    promoCode: 'PIN1000',
+    firstName: 'Ada',
+    email: 'ada@example.com',
+  }, true);
+  assert.equal(/from PIN page/.test(mainMail.html), false);
 });
 
 test('the voucher endpoint does not echo the code', async () => {
