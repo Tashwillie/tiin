@@ -63,6 +63,17 @@ module.exports = async function handler(req, res) {
     } catch (err) {
       console.error('[guide] note failed', err.message);
     }
+    let card = 'skipped';
+    try {
+      card = await ghl.syncGuideCard(contact);
+    } catch (err) {
+      card = 'failed';
+      console.error(JSON.stringify({
+        source: 'guide',
+        card: 'failed',
+        detail: String(err && err.message ? err.message : 'pipeline card failed').replace(/\?[^ ]*/g, '').slice(0, 200),
+      }));
+    }
     mail = 'held';
     try {
       mail = await sendGuideEmail(contact.id, lead, url);
@@ -70,7 +81,7 @@ module.exports = async function handler(req, res) {
       mail = 'failed';
       ghl.alertSupport(`guide email failed for ${contact.id}: ${err.message}`);
     }
-    console.log(JSON.stringify({ source: 'guide', contactId: contact.id, tagsAdded: tags, mail }));
+    console.log(JSON.stringify({ source: 'guide', contactId: contact.id, tagsAdded: tags, card, mail }));
   } catch (err) {
     ghl.alertSupport(`guide download not saved for ${lead.email}: ${err.message}`);
   }
